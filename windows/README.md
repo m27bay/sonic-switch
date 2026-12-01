@@ -7,7 +7,7 @@ Sur Windows, Mobile Connect n’offre pas d’URL Control. NetExtender reste le 
 ## Utilisation
 
 1. Lancer `SonicSwitch.exe`. Au premier lancement, les profils déjà enregistrés dans NetExtender sont importés (serveur, domaine, utilisateur). Le bouton **Importer les profils NetExtender** permet d’en ajouter d’autres ultérieurement.
-2. Sélectionner un profil, cliquer sur **Modifier**, renseigner le mot de passe, puis **Enregistrer**. Pour un nouveau VPN, renseigner son serveur (ex. `vpn.exemple.fr:4433`), son utilisateur et son domaine (`LocalDomain` par défaut).
+2. Sélectionner un profil, cliquer sur le crayon, renseigner le mot de passe, puis **Enregistrer**. Pour un nouveau VPN, cliquer sur **Ajouter un VPN** et renseigner son serveur (ex. `vpn.exemple.fr:4433`), son utilisateur et son domaine (`LocalDomain` par défaut).
 3. Cliquer sur **Connecter** ou **Basculer vers ce VPN**. Le VPN actif est d’abord déconnecté ; le suivant n’est lancé qu’une fois la déconnexion confirmée par NetExtender.
 4. Si le serveur demande un code MFA (OTP ou jeton), SonicSwitch affiche une fenêtre de saisie et transmet le code à NetExtender. Annuler cette fenêtre arrête la tentative.
 5. L’icône dans la zone de notification donne l’état et un menu pour changer de profil rapidement. Fermer la fenêtre laisse ce menu disponible. **Quitter** conserve le tunnel actif.

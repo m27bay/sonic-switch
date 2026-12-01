@@ -9,6 +9,8 @@
     <AssemblyName>SonicSwitch</AssemblyName>
     <Version>0.1.5</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- UI is built in code, never in the WinForms designer. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

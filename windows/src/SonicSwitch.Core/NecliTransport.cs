@@ -16,6 +16,15 @@ public sealed class NecliTransport(string? necliPath = null) : IVpnTransport
         return Task.CompletedTask;
     }
 
+    /// <summary>Opens the NetExtender window (NEGui.exe, next to NECLI.exe).</summary>
+    public void OpenClient()
+    {
+        EnsureClientAvailableAsync(CancellationToken.None);
+        var gui = Path.Combine(Path.GetDirectoryName(path)!, "NEGui.exe");
+        if (!File.Exists(gui)) throw new VpnException("SonicWall NetExtender est introuvable.");
+        Process.Start(new ProcessStartInfo(gui) { UseShellExecute = true })?.Dispose();
+    }
+
     public async Task<VpnState> StatusAsync(CancellationToken ct) => Necli.ParseStatus(await RunAsync(["showstatus"], ct));
 
     public Task DisconnectAsync(CancellationToken ct) => RunAsync(["disconnect", "15"], ct);
