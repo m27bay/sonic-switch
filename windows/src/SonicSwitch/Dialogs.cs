@@ -65,8 +65,6 @@ sealed class ProfileEditor : Form
         error.Margin = new Padding(0, 4, 0, 8);
         stack.Controls.Add(error);
 
-        var import = new LinkLabel { Text = "Importer un raccourci…", AutoSize = true, LinkColor = Theme.Teal, ActiveLinkColor = Theme.TealHover, LinkBehavior = LinkBehavior.HoverUnderline, Anchor = AnchorStyles.Left };
-        import.LinkClicked += (_, _) => ImportShortcut();
         var cancel = new PillButton { Text = "Annuler", Width = 100, Height = 32, DialogResult = DialogResult.Cancel };
         var ok = new PillButton { Text = "Enregistrer", Prominent = true, Width = 120, Height = 32, Margin = new Padding(8, 0, 0, 0) };
         ok.Click += (_, _) => Submit();
@@ -75,7 +73,7 @@ sealed class ProfileEditor : Form
         buttons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         buttons.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         buttons.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        buttons.Controls.AddRange([import, cancel, ok]);
+        buttons.Controls.AddRange([new Label { AutoSize = true }, cancel, ok]);
         stack.Controls.Add(buttons);
         Controls.Add(stack);
         FormClosed += (_, _) => password.Clear();
@@ -105,39 +103,6 @@ sealed class ProfileEditor : Form
         card.Controls.Add(inner);
         wrapper.Controls.Add(card);
         return wrapper;
-    }
-
-    /// <summary>Fills the fields from a desktop shortcut that runs <c>NECLI.exe connect -s … -u … -p … -d …</c>.</summary>
-    void ImportShortcut()
-    {
-        using var dialog = new OpenFileDialog
-        {
-            Filter = "Raccourci (*.lnk)|*.lnk", DereferenceLinks = false,
-            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-        };
-        if (dialog.ShowDialog(this) != DialogResult.OK) return;
-        string arguments;
-        try
-        {
-            dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
-            arguments = (string)shell.CreateShortcut(dialog.FileName).Arguments;
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show(this, "Raccourci illisible : " + e.Message, "Import", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
-        }
-        var o = Necli.ParseConnectArguments(arguments);
-        if (!o.ContainsKey("s"))
-        {
-            MessageBox.Show(this, "Ce raccourci ne lance pas NECLI connect avec un serveur (-s).", "Import", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
-        }
-        server.Text = o["s"];
-        if (o.TryGetValue("u", out var u)) username.Text = u;
-        if (o.TryGetValue("d", out var d)) domain.Text = d;
-        if (o.TryGetValue("p", out var p)) { forget.Checked = false; password.Text = p; }
-        if (name.Text.Trim().Length == 0) name.Text = Path.GetFileNameWithoutExtension(dialog.FileName);
     }
 
     void Submit()

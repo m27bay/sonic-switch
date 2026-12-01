@@ -2,20 +2,6 @@ using SonicSwitch.Core;
 
 namespace SonicSwitch.Tests;
 
-public class ShortcutImportTests
-{
-    [Fact]
-    public void ParsesNecliConnectArguments()
-    {
-        var o = Necli.ParseConnectArguments("connect -s 192.0.2.1:443 -u \"Jean Dupont\" -p secret -d corp");
-        Assert.Equal("192.0.2.1:443", o["s"]);
-        Assert.Equal("Jean Dupont", o["u"]);
-        Assert.Equal("secret", o["p"]);
-        Assert.Equal("corp", o["d"]);
-        Assert.Empty(Necli.ParseConnectArguments("connect -s"));
-    }
-}
-
 public class ProfileTests
 {
     [Theory]

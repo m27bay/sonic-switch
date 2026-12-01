@@ -35,27 +35,6 @@ public static class Necli
     public static IReadOnlyList<string> ConnectArguments(VpnProfile profile, string password) =>
         ["connect", "-s", profile.Server, "-u", profile.Username, "-p", password, "-d", profile.Domain];
 
-    /// <summary>
-    /// Reads the options of a <c>NECLI connect</c> command line, e.g. from a desktop shortcut.
-    /// Returns option letter (s, u, p, d) to value. shortcut: no escaped quotes inside values, fine for NECLI shortcuts.
-    /// </summary>
-    public static Dictionary<string, string> ParseConnectArguments(string arguments)
-    {
-        var tokens = new List<string>();
-        var quoted = false;
-        var current = new System.Text.StringBuilder();
-        foreach (var c in arguments + " ")
-        {
-            if (c == '"') quoted = !quoted;
-            else if (char.IsWhiteSpace(c) && !quoted) { if (current.Length > 0) tokens.Add(current.ToString()); current.Clear(); }
-            else current.Append(c);
-        }
-        var options = new Dictionary<string, string>();
-        for (var i = 0; i + 1 < tokens.Count; i++)
-            if (tokens[i] is ['-', var letter] && "sudp".Contains(letter)) options[letter.ToString()] = tokens[++i];
-        return options;
-    }
-
     // Prompts NECLI shows for MFA. Answer them only with a code typed by the user.
     static readonly string[] CodePrompts = ["one time password", "token code", "passcode", "verification code"];
 
